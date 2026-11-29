@@ -28,7 +28,6 @@ def parse_time(time_str: str):
 def clean_data(raw_list: list) -> tuple[list, dict]:
     """
     数据清洗函数 B角色
-    清洗规则对齐A造数统计结果：原始73，有效56，脏数据17条
     :param raw_list: tools.load_raw_data()得到的原始歌曲字典列表
     :return: (有效数据列表, 脏数据统计字典)
     """
@@ -36,7 +35,6 @@ def clean_data(raw_list: list) -> tuple[list, dict]:
     # 脏数据统计字典，新增 tags_empty
     dirty_stats = {
         "title_empty": 0,        # 标题为空/全空白
-        "tags_empty": 0,         # tags为空列表 []
         "play_missing": 0,       # play_count字段缺失
         "play_invalid": 0,       # play_count负数、0、非整数
         "play_too_big": 0,       # play_count超大异常 >10亿
@@ -55,12 +53,10 @@ def clean_data(raw_list: list) -> tuple[list, dict]:
             continue
         song_item["title"] = title_strip
 
-        # --------2. tags为空列表，当作脏数据剔除（对齐A统计）--------
+        # --------2. tags处理：缺失补空列表，不剔除（对齐A统计）---------
         tags_val = song_item.get("tags")
-        # tags为None 或者是空列表都视为空标签（对齐A的统计口径）
-        if tags_val is None or tags_val == []:
-            dirty_stats["tags_empty"] += 1
-            continue
+        if tags_val is None:
+            song_item["tags"] = []
 
         # --------3. play_count播放量校验--------
         pc_raw = song_item.get("play_count")

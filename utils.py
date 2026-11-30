@@ -2,9 +2,8 @@
 import json
 import os
 from datetime import datetime
-from models import Song
+from models import Song  # 和models保持一致的时间格式列表
 
-# 和models保持一致的时间格式列表
 TIME_FORMATS = ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M", "%Y-%m-%d")
 
 
@@ -94,6 +93,21 @@ def clean_data(raw_list: list) -> tuple[list, dict]:
         clean_result.append(song_item)
 
     return clean_result, dirty_stats
+
+
+# ========== 给C同学调用的对外接口 ==========
+def load_and_clean() -> list[Song]:
+    """
+    【对外接口，给C的三个分析函数使用】
+    加载原始数据、执行清洗、构建Song实体对象
+    返回：清洗完成后的 Song 对象列表，直接传给分析函数做统计
+    """
+    from tools import load_raw_data, build_objects
+    raw_data = load_raw_data()
+    clean_dict_list, _ = clean_data(raw_data)
+    song_obj_list = build_objects(clean_dict_list)
+    return song_obj_list
+# ===============================================
 
 
 def export_json(data, save_path: str):

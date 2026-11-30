@@ -31,7 +31,7 @@ def clean_data(raw_list: list) -> tuple[list, dict]:
     :return: (有效数据列表, 脏数据统计字典)
     """
     clean_result = []
-    # 脏数据统计字典，新增 tags_empty
+    # 脏数据统计字典
     dirty_stats = {
         "title_empty": 0,        # 标题为空/全空白
         "play_missing": 0,       # play_count字段缺失
@@ -119,6 +119,9 @@ def export_json(data, save_path: str):
     os.makedirs(os.path.dirname(save_path), exist_ok=True)
     with open(save_path, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
+    # 导出后打印路径和文件大小
+    size = os.path.getsize(save_path)
+    print(f"✅ JSON已导出：{save_path}，文件大小：{size} 字节")
 
 
 def export_report(text: str, save_path: str):
@@ -130,6 +133,9 @@ def export_report(text: str, save_path: str):
     os.makedirs(os.path.dirname(save_path), exist_ok=True)
     with open(save_path, "w", encoding="utf-8") as f:
         f.write(text)
+    # 导出后打印路径和文件大小
+    size = os.path.getsize(save_path)
+    print(f"✅ 报告已导出：{save_path}，文件大小：{size} 字节")
 
 
 # ========= B角色本地自测代码，只运行python utils.py才会执行，D导入不会运行 =========

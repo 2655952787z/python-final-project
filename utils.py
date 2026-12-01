@@ -160,8 +160,10 @@ if __name__ == "__main__":
     print("✅ clean_songs.json、report文本导出自测完成")
 
 
+
+
 # ========== 角色 C：歌曲统计分析与文字结论（新增） ==========
-def analyze_hot_tags(songs, top_n=5):
+def analyze_hot_tags(song_list: list[Song], top_n=5) -> dict:
     """统计高播放歌曲的标签 TOP；一首歌的同名标签只计一次。
 
     songs 为 B 的 load_and_clean() 返回的 Song/HotSong 对象列表。
@@ -171,7 +173,7 @@ def analyze_hot_tags(songs, top_n=5):
     """
     if isinstance(top_n, bool) or not isinstance(top_n, int) or top_n <= 0:
         raise ValueError("top_n 必须是正整数")
-    hot_songs = [song for song in songs if song.get_play_level() == "高"]
+    hot_songs = [song for song in song_list if song.get_play_level() == "高"]
     counts = {}
     for song in hot_songs:
         for tag in set(song.tags):
@@ -186,7 +188,7 @@ def analyze_hot_tags(songs, top_n=5):
     }
 
 
-def analyze_publish_slots(songs):
+def analyze_publish_slots(song_list: list[Song]) -> dict:
     """沿用 A 的 get_slot()，统计四个上线时段的数量、总量、均值。
 
     平均值为每首歌曲的平均累计播放量，保留两位小数。
@@ -196,7 +198,7 @@ def analyze_publish_slots(songs):
                      "average_play_count": None}
               for slot in ("凌晨", "上午", "下午", "晚间")}
     unknown = 0
-    for song in songs:
+    for song in song_list:
         slot = song.get_slot()
         if slot not in groups:
             unknown += 1
@@ -210,7 +212,7 @@ def analyze_publish_slots(songs):
     return {"groups": groups, "unknown_time_count": unknown}
 
 
-def analyze_weekday_weekend(songs):
+def analyze_weekday_weekend(song_list: list[Song]) -> dict:
     """按歌曲上线日期划分工作日、周末，比较每首歌平均累计播放量。
 
     周末为周六、周日，不处理法定调休。缺少任一组时，不计算差值。
@@ -220,7 +222,7 @@ def analyze_weekday_weekend(songs):
                      "average_play_count": None}
               for name in ("工作日", "周末")}
     unknown = 0
-    for song in songs:
+    for song in song_list:
         if song.publish_time is None:
             unknown += 1
             continue

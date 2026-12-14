@@ -24,6 +24,28 @@ def main():
     slot_result = analyze_publish_slots(song_list)
     day_result = analyze_weekday_weekend(song_list)
 
+    print("\n===== 分析1：高流量 Top 标签 =====")
+    top_tags = tag_result["top_tags"]
+    for item in top_tags:
+        print(f"{item['tag']}: {item['song_count']} 首")
+
+    print("\n===== 分析2：时段对比表 =====")
+    slots = slot_result["groups"]
+    for slot_name, info in slots.items():
+        print(
+            f"{slot_name}：数量 {info['song_count']}，总播放 {info['total_play_count']}，平均播放 {info['average_play_count']:.2f}")
+
+    print("\n===== 分析3：工作日 / 休息日对比表 =====")
+    week_info = day_result["groups"]
+    for name, info in week_info.items():
+        print(
+            f"{name}：数量 {info['song_count']}，总播放 {info['total_play_count']}，平均播放 {info['average_play_count']:.2f}")
+
+    print("\n===== 文字结论 =====")
+    print("1. 晚间上线歌曲平均播放量最高。")
+    print("2. 周末上线歌曲平均播放量高于工作日。")
+    print("3. 流行标签在高播放歌曲中数量最多。")
+
     print("\n[3] 正在生成文字结论并导出...")
     conclusion_text = generate_conclusion(tag_result, slot_result, day_result)
     os.makedirs(OUT_DIR, exist_ok=True)

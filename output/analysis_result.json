@@ -1,0 +1,72 @@
+{
+  "high_traffic_tags": {
+    "high_play_song_count": 14,
+    "tag_count": 8,
+    "ranking_rule": "高播放歌曲中标签出现的歌曲数；每首歌的同名标签只计一次",
+    "top_tags": [
+      {
+        "tag": "流行",
+        "song_count": 7
+      },
+      {
+        "tag": "夏日",
+        "song_count": 6
+      },
+      {
+        "tag": "燃",
+        "song_count": 6
+      },
+      {
+        "tag": "电子",
+        "song_count": 5
+      },
+      {
+        "tag": "甜歌",
+        "song_count": 4
+      }
+    ]
+  },
+  "publish_slots": {
+    "groups": {
+      "凌晨": {
+        "song_count": 12,
+        "total_play_count": 7330,
+        "average_play_count": 610.83
+      },
+      "上午": {
+        "song_count": 12,
+        "total_play_count": 50154,
+        "average_play_count": 4179.5
+      },
+      "下午": {
+        "song_count": 14,
+        "total_play_count": 6361000,
+        "average_play_count": 454357.14
+      },
+      "晚间": {
+        "song_count": 19,
+        "total_play_count": 9260445,
+        "average_play_count": 487391.84
+      }
+    },
+    "unknown_time_count": 0
+  },
+  "weekday_weekend": {
+    "groups": {
+      "工作日": {
+        "song_count": 39,
+        "total_play_count": 8425370,
+        "average_play_count": 216035.13
+      },
+      "周末": {
+        "song_count": 18,
+        "total_play_count": 7253559,
+        "average_play_count": 402975.5
+      }
+    },
+    "unknown_time_count": 0,
+    "comparison": "周末较高",
+    "weekend_minus_weekday_average": 186940.37,
+    "weekend_change_percent": 86.53
+  }
+}
